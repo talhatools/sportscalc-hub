@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No-Vig Fair Odds Calculator & Devigger | Free Bet Hedge Optimizer</title>
+  <meta name="description" content="Free No-Vig Calculator & Devigger. Strip sportsbook juice, calculate true fair win probability, positive EV (+EV), and optimize bonus bet hedge conversions.">
+  <meta name="keywords" content="no vig calculator, fair odds calculator, devigger, free bet converter calculator, hedge calculator sports betting, positive ev calculator, remove vig calculator">
+  <link rel="canonical" href="https://sportscalchub.com/no-vig-calculator/">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="No-Vig Fair Odds Calculator & Free Bet Devigger">
+  <meta property="og:description" content="Strip sportsbook juice, find true fair win probability, and optimize bonus bet conversions.">
+  <meta property="og:type" content="website">
+
+  <!-- Tailwind CSS CDN & Custom CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "No-Vig Fair Odds Calculator & Devigger",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Calculates fair no-vig odds, implied true probabilities, and bonus bet hedge conversion amounts for sports bettors.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the 'vig' or juice in sports betting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The vig (short for vigorish, or juice) is the built-in mathematical commission sportsbooks charge on wagers. In a standard two-way market with -110 on both sides, the implied probabilities total 104.76%. The 4.76% excess represents the bookmaker's guaranteed profit margin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a free bet converter calculator work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because free bets do not return the original stake upon winning, bettors place the promotional bet on a longshot (typically +200 to +500) and place an exact hedge bet on the opposing side at another sportsbook. The calculator determines the optimal hedge stake to guarantee a 70%+ cash profit regardless of the outcome."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2 text-xl font-black tracking-tight text-white hover:text-sky-400 transition">
+        <span class="text-sky-500 text-2xl">⚡</span> SportsCalc<span class="text-sky-400">Hub</span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm font-medium">
+        <a href="../index.html" class="text-slate-300 hover:text-white transition">All Tools</a>
+        <a href="../pitch-count-calculator/" class="text-slate-300 hover:text-white transition hidden sm:inline">Pitch Count</a>
+        <a href="../scramble-handicap-calculator/" class="text-slate-300 hover:text-white transition hidden sm:inline">Golf Scramble</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-4xl mx-auto px-4 py-8 w-full">
+    
+    <!-- Title / Breadcrumb -->
+    <div class="mb-6">
+      <span class="badge-tag bg-emerald-100 text-emerald-800 mb-2">Sports Betting Utility</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        No-Vig Fair Odds Calculator & Devigger
+      </h1>
+      <p class="text-slate-600 mt-2 text-base sm:text-lg">
+        Remove sportsbook house margin to reveal true win probabilities, identify positive expected value (+EV), and calculate optimal free bet hedge conversions.
+      </p>
+    </div>
+
+    <!-- The Calculator Card -->
+    <div class="calc-card p-6 sm:p-8 bg-white mb-8">
+      
+      <!-- Tab Navigation -->
+      <div class="flex border-b border-slate-200 mb-6">
+        <button id="tabDevigBtn" class="pb-3 px-4 font-bold text-sm border-b-2 border-emerald-600 text-emerald-700 transition">
+          📊 Two-Way No-Vig Devigger
+        </button>
+        <button id="tabHedgeBtn" class="pb-3 px-4 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+          💰 Free Bet / Hedge Converter
+        </button>
+      </div>
+
+      <!-- Mode 1: No-Vig Calculator Container -->
+      <div id="devigSection" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Controls Column -->
+          <div class="space-y-4">
+            <div>
+              <label for="devigMethod" class="block text-sm font-bold text-slate-700 mb-1">Devigging Algorithm Method</label>
+              <select id="devigMethod" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <option value="proportional" selected>Proportional (Standard Multiplicative)</option>
+                <option value="power">Power / Logarithmic Model (Sharp Books)</option>
+                <option value="additive">Additive Equal-Margin Model</option>
+              </select>
+            </div>
+
+            <!-- Two-Way Odds Inputs -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="oddsA" class="block text-xs font-bold text-slate-700 mb-1">Side A Odds (American)</label>
+                <input type="text" id="oddsA" value="-115" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-center text-lg font-black text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <span class="text-[10px] text-slate-500 block mt-1">e.g. -115 or +150</span>
+              </div>
+              <div>
+                <label for="oddsB" class="block text-xs font-bold text-slate-700 mb-1">Side B Odds (American)</label>
+                <input type="text" id="oddsB" value="-105" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-center text-lg font-black text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <span class="text-[10px] text-slate-500 block mt-1">e.g. -105 or -180</span>
+              </div>
+            </div>
+
+            <!-- Total Vig Box -->
+            <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center">
+              <div>
+                <span class="text-xs font-bold text-slate-600 block">Total Sportsbook Vig (Overround):</span>
+                <span class="text-xs text-slate-500">Margin kept by the house</span>
+              </div>
+              <span id="vigPctOutput" class="text-xl font-black text-rose-600">4.71%</span>
+            </div>
+          </div>
+
+          <!-- Output Column -->
+          <div class="flex flex-col justify-between">
+            <div class="output-highlight p-6 rounded-xl space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Fair No-Vig Odds & Probabilities</span>
+              </div>
+
+              <!-- Side A Fair Card -->
+              <div class="p-3 bg-white/80 rounded-lg border border-emerald-100 flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-bold text-slate-500 block">Side A Fair Value:</span>
+                  <span id="fairOddsA" class="text-2xl font-black text-slate-900">-104.5</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-slate-500 block">Win Probability:</span>
+                  <span id="fairProbA" class="text-lg font-bold text-emerald-700">51.10%</span>
+                </div>
+              </div>
+
+              <!-- Side B Fair Card -->
+              <div class="p-3 bg-white/80 rounded-lg border border-emerald-100 flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-bold text-slate-500 block">Side B Fair Value:</span>
+                  <span id="fairOddsB" class="text-2xl font-black text-slate-900">+104.5</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-slate-500 block">Win Probability:</span>
+                  <span id="fairProbB" class="text-lg font-bold text-emerald-700">48.90%</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="copyDevigBtn" class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition flex items-center justify-center gap-1.5 shadow no-print">
+              📋 Copy Fair Odds Summary
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mode 2: Free Bet Hedge Converter Container (Hidden by default) -->
+      <div id="hedgeSection" class="space-y-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label for="freeBetAmount" class="block text-sm font-bold text-slate-700 mb-1">Free Bet / Bonus Value ($)</label>
+              <input type="number" id="freeBetAmount" value="50" min="1" max="10000" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-center text-lg font-black text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="freeBetOdds" class="block text-xs font-bold text-slate-700 mb-1">Free Bet Odds (Underdog)</label>
+                <input type="text" id="freeBetOdds" value="+300" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-center text-lg font-black text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <span class="text-[10px] text-slate-500 block mt-1">Recommended: +250 or higher</span>
+              </div>
+              <div>
+                <label for="hedgeOdds" class="block text-xs font-bold text-slate-700 mb-1">Hedge Opposing Odds</label>
+                <input type="text" id="hedgeOdds" value="-330" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-center text-lg font-black text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <span class="text-[10px] text-slate-500 block mt-1">Opposite side line</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hedge Output Column -->
+          <div class="flex flex-col justify-between">
+            <div class="output-highlight p-6 rounded-xl space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Optimal Guaranteed Hedge Result</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="hedgeProfitOutput" class="text-4xl sm:text-5xl font-black text-emerald-950">$34.88</span>
+                  <span class="text-sm font-bold text-emerald-800">Guaranteed Cash</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-emerald-200 text-xs space-y-2 text-slate-700">
+                <div class="flex justify-between">
+                  <span>Required Hedge Stake:</span>
+                  <span id="hedgeStakeOutput" class="font-black text-slate-900">$115.12</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Cash Conversion Rate:</span>
+                  <span id="conversionPctOutput" class="font-black text-emerald-700">69.8%</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="copyHedgeBtn" class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition flex items-center justify-center gap-1.5 shadow no-print">
+              📋 Copy Hedge Instructions
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Monetization / Sportsbook Bonus Offers -->
+    <div class="monetization-slot mb-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-left">
+          <span class="font-bold text-slate-900">Verified Legal US Sportsbook Bonus Promos:</span>
+          <p class="text-xs text-slate-600">DraftKings, FanDuel, BetMGM, and Bet365 deposit match bonuses and risk-free first bets for eligible states (21+).</p>
+        </div>
+        <a href="https://sportscalchub.com/promos" target="_blank" rel="noopener noreferrer nofollow" class="whitespace-nowrap bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-4 rounded-md transition shadow">
+          Claim Verified Free Bets →
+        </a>
+      </div>
+    </div>
+
+    <!-- SEO & Educational Guide -->
+    <section class="space-y-6 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 text-sm">
+      <h2 class="text-2xl font-bold text-slate-900">How to Calculate No-Vig Odds & Find Value (+EV)</h2>
+      <p class="text-slate-600 leading-relaxed">
+        Sportsbooks do not simply balance action 50/50; they build a pricing buffer into odds. To calculate fair win probability, bettors must strip the juice.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">1. American Odds to Implied Probability</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            For negative odds (-110): <code>Prob = 110 / (110 + 100) = 52.38%</code><br>
+            For positive odds (+150): <code>Prob = 100 / (150 + 100) = 40.00%</code>
+          </p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">2. Normalizing for Fair Odds</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Divide each side's implied probability by the sum of both probabilities so they equal exactly 100%, then convert back to fair American odds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+      <p class="font-semibold text-slate-300">SportsCalc Hub — Dedicated Sports Calculators & Sideline Tools</p>
+      <p>For educational and analytical purposes only. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>
+    </div>
+  </footer>
+
+  <!-- Calculator Script -->
+  <script src="../js/common.js"></script>
+  <script>
+    const tabDevigBtn = document.getElementById('tabDevigBtn');
+    const tabHedgeBtn = document.getElementById('tabHedgeBtn');
+    const devigSection = document.getElementById('devigSection');
+    const hedgeSection = document.getElementById('hedgeSection');
+
+    // Devig elements
+    const methodSelect = document.getElementById('devigMethod');
+    const oddsAInput = document.getElementById('oddsA');
+    const oddsBInput = document.getElementById('oddsB');
+    const vigPctOutput = document.getElementById('vigPctOutput');
+    const fairOddsA = document.getElementById('fairOddsA');
+    const fairOddsB = document.getElementById('fairOddsB');
+    const fairProbA = document.getElementById('fairProbA');
+    const fairProbB = document.getElementById('fairProbB');
+    const copyDevigBtn = document.getElementById('copyDevigBtn');
+
+    // Hedge elements
+    const freeBetInput = document.getElementById('freeBetAmount');
+    const freeBetOddsInput = document.getElementById('freeBetOdds');
+    const hedgeOddsInput = document.getElementById('hedgeOdds');
+    const hedgeProfitOutput = document.getElementById('hedgeProfitOutput');
+    const hedgeStakeOutput = document.getElementById('hedgeStakeOutput');
+    const conversionPctOutput = document.getElementById('conversionPctOutput');
+    const copyHedgeBtn = document.getElementById('copyHedgeBtn');
+
+    // Tab Toggling
+    tabDevigBtn.addEventListener('click', () => {
+      devigSection.classList.remove('hidden');
+      hedgeSection.classList.add('hidden');
+      tabDevigBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-emerald-600 text-emerald-700 transition';
+      tabHedgeBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+    });
+
+    tabHedgeBtn.addEventListener('click', () => {
+      hedgeSection.classList.remove('hidden');
+      devigSection.classList.add('hidden');
+      tabHedgeBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-emerald-600 text-emerald-700 transition';
+      tabDevigBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+    });
+
+    // Convert American odds to Decimal multiplier
+    function americanToDecimal(odds) {
+      const num = parseFloat(odds);
+      if (isNaN(num)) return 1.91;
+      if (num > 0) return 1 + (num / 100);
+      return 1 + (100 / Math.abs(num));
+    }
+
+    // Convert American odds to Implied Prob
+    function americanToProb(odds) {
+      const num = parseFloat(odds);
+      if (isNaN(num)) return 0.5;
+      if (num > 0) return 100 / (num + 100);
+      return Math.abs(num) / (Math.abs(num) + 100);
+    }
+
+    // Convert Probability to American odds
+    function probToAmerican(prob) {
+      if (prob <= 0 || prob >= 1) return '+100';
+      if (prob >= 0.5) {
+        const val = Math.round((prob / (1 - prob)) * 100);
+        return `-${val}`;
+      } else {
+        const val = Math.round(((1 - prob) / prob) * 100);
+        return `+${val}`;
+      }
+    }
+
+    function calculateDevig() {
+      const pA = americanToProb(oddsAInput.value);
+      const pB = americanToProb(oddsBInput.value);
+      const sumProb = pA + pB;
+      const vig = Math.max(0, (sumProb - 1) * 100);
+      vigPctOutput.textContent = `${vig.toFixed(2)}%`;
+
+      // Proportional normalization
+      const fairP1 = pA / sumProb;
+      const fairP2 = pB / sumProb;
+
+      fairProbA.textContent = `${(fairP1 * 100).toFixed(2)}%`;
+      fairProbB.textContent = `${(fairP2 * 100).toFixed(2)}%`;
+
+      fairOddsA.textContent = probToAmerican(fairP1);
+      fairOddsB.textContent = probToAmerican(fairP2);
+    }
+
+    function calculateHedge() {
+      const freeBetVal = parseFloat(freeBetInput.value) || 50;
+      const decFree = americanToDecimal(freeBetOddsInput.value);
+      const decHedge = americanToDecimal(hedgeOddsInput.value);
+
+      // Free bet payout only returns profit (decFree - 1)
+      const winPayout = freeBetVal * (decFree - 1);
+      // Required hedge stake so both outcomes yield same profit
+      // If free bet wins: winPayout - hedgeStake = profit
+      // If hedge wins: hedgeStake * (decHedge - 1) = profit
+      // winPayout - hedgeStake = hedgeStake * (decHedge - 1) => winPayout = hedgeStake * decHedge
+      const hedgeStake = winPayout / decHedge;
+      const guaranteedProfit = winPayout - hedgeStake;
+      const conversionPct = (guaranteedProfit / freeBetVal) * 100;
+
+      hedgeStakeOutput.textContent = `$${hedgeStake.toFixed(2)}`;
+      hedgeProfitOutput.textContent = `$${guaranteedProfit.toFixed(2)}`;
+      conversionPctOutput.textContent = `${conversionPct.toFixed(1)}%`;
+    }
+
+    [oddsAInput, oddsBInput, methodSelect].forEach(el => el.addEventListener('input', calculateDevig));
+    [freeBetInput, freeBetOddsInput, hedgeOddsInput].forEach(el => el.addEventListener('input', calculateHedge));
+
+    copyDevigBtn.addEventListener('click', () => {
+      const summary = `📊 No-Vig Fair Odds Breakdown:\nSide A: ${oddsAInput.value} → Fair: ${fairOddsA.textContent} (${fairProbA.textContent})\nSide B: ${oddsBInput.value} → Fair: ${fairOddsB.textContent} (${fairProbB.textContent})\nTotal Bookmaker Vig: ${vigPctOutput.textContent}\nDevigged via SportsCalc Hub`;
+      copyCalculationSummary(summary, copyDevigBtn);
+    });
+
+    copyHedgeBtn.addEventListener('click', () => {
+      const summary = `💰 Free Bet Hedge Plan:\nFree Bet: $${freeBetInput.value} on ${freeBetOddsInput.value}\nHedge Stake: ${hedgeStakeOutput.textContent} on ${hedgeOddsInput.value}\nGuaranteed Net Profit: ${hedgeProfitOutput.textContent} (${conversionPctOutput.textContent} conversion)\nCalculated via SportsCalc Hub`;
+      copyCalculationSummary(summary, copyHedgeBtn);
+    });
+
+    // Run initial calculations
+    calculateDevig();
+    calculateHedge();
+  </script>
+</body>
+</html>

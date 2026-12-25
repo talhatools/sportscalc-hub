@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golf Scramble Handicap Calculator | USGA & WHS Team Allowances</title>
+  <meta name="description" content="Free USGA Golf Scramble Handicap Calculator. Calculate fair 2-man, 3-man, and 4-man scramble team playing handicaps using official World Handicap System formulas.">
+  <meta name="keywords" content="scramble handicap calculator, golf scramble handicap calculator, 2 man scramble handicap calculator, 4 man scramble handicap calculator, usga scramble handicap allowance">
+  <link rel="canonical" href="https://sportscalchub.com/scramble-handicap-calculator/">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Golf Scramble & Team Playing Handicap Calculator">
+  <meta property="og:description" content="Calculate official USGA/WHS playing handicaps for 2-man, 3-man, and 4-man scrambles.">
+  <meta property="og:type" content="website">
+
+  <!-- Tailwind CSS CDN & Custom CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Golf Scramble Handicap Calculator",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "All",
+        "description": "Calculates USGA and World Handicap System team playing handicaps for 2-player, 3-player, and 4-player golf scramble tournaments.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the USGA recommended handicap allowance for a 4-man scramble?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The USGA recommended allowance for a 4-man scramble is 25% of the lowest player's Course Handicap, 20% of the second, 15% of the third, and 10% of the highest Course Handicap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is a 2-man scramble handicap calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a 2-person scramble, the USGA recommends 35% of the lower Course Handicap plus 15% of the higher Course Handicap."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2 text-xl font-black tracking-tight text-white hover:text-emerald-400 transition">
+        <span class="text-emerald-500 text-2xl">⛳</span> SportsCalc<span class="text-emerald-400">Hub</span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm font-medium">
+        <a href="../index.html" class="text-slate-300 hover:text-white transition">All Tools</a>
+        <a href="../pitch-count-calculator/" class="text-slate-300 hover:text-white transition hidden sm:inline">Pitch Count</a>
+        <a href="../wrestling-descent-calculator/" class="text-slate-300 hover:text-white transition hidden sm:inline">Wrestling Descent</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-4xl mx-auto px-4 py-8 w-full">
+    
+    <!-- Title / Breadcrumb -->
+    <div class="mb-6">
+      <span class="badge-tag badge-golf mb-2">Golf Utility</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Golf Scramble Handicap Calculator
+      </h1>
+      <p class="text-slate-600 mt-2 text-base sm:text-lg">
+        Calculate fair, weighted team playing handicaps for 2-man, 3-man, and 4-man scrambles using official World Handicap System (WHS) and USGA allowance percentages.
+      </p>
+    </div>
+
+    <!-- The Calculator Card -->
+    <div class="calc-card p-6 sm:p-8 bg-white mb-8">
+      
+      <!-- Format Selector -->
+      <div class="mb-6">
+        <label for="scrambleFormat" class="block text-sm font-bold text-slate-700 mb-1">Scramble Tournament Format</label>
+        <select id="scrambleFormat" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          <option value="4-man" selected>4-Player Scramble (USGA 25% / 20% / 15% / 10%)</option>
+          <option value="2-man">2-Player Scramble (USGA 35% low / 15% high)</option>
+          <option value="3-man">3-Player Scramble (USGA 30% / 20% / 10%)</option>
+        </select>
+      </div>
+
+      <!-- Course Parameters Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+        <div>
+          <label for="slopeRating" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Slope Rating (55–155)</label>
+          <input type="number" id="slopeRating" value="113" min="55" max="155" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          <span class="text-[10px] text-slate-500">113 is neutral standard</span>
+        </div>
+        <div>
+          <label for="courseRating" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Course Rating</label>
+          <input type="number" step="0.1" id="courseRating" value="72.0" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          <span class="text-[10px] text-slate-500">From tee scorecard (e.g. 71.4)</span>
+        </div>
+        <div>
+          <label for="coursePar" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Course Par</label>
+          <input type="number" id="coursePar" value="72" min="68" max="74" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          <span class="text-[10px] text-slate-500">Usually 70, 71, or 72</span>
+        </div>
+      </div>
+
+      <!-- Player Handicap Indexes Grid -->
+      <div class="mb-6">
+        <h3 class="text-sm font-bold text-slate-700 mb-3">Player Handicap Indexes (GHIN Index)</h3>
+        <div id="playersContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <!-- Player inputs injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Output Section -->
+      <div class="output-highlight p-6 rounded-xl space-y-4 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Team Playing Handicap</span>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span id="roundedHandicap" class="text-5xl font-black text-emerald-950">5</span>
+              <span class="text-sm font-bold text-emerald-800">Strokes Off Total Score</span>
+            </div>
+          </div>
+          <div class="text-left sm:text-right">
+            <span class="text-xs text-slate-500 block">Exact Unrounded Handicap:</span>
+            <span id="unroundedHandicap" class="text-xl font-bold text-slate-700">5.35</span>
+          </div>
+        </div>
+
+        <!-- Breakdown Table -->
+        <div class="pt-4 border-t border-emerald-200 overflow-x-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 block mb-2">Calculation Breakdown by Player</span>
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-500 border-b border-emerald-200">
+              <tr>
+                <th class="pb-1">Player Rank</th>
+                <th class="pb-1">Handicap Index</th>
+                <th class="pb-1">Course Handicap</th>
+                <th class="pb-1">Applied %</th>
+                <th class="pb-1 text-right">Strokes Contributed</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownTbody" class="divide-y divide-emerald-100 text-slate-700 font-medium">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-2 no-print">
+        <button id="copyGolfBtn" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition flex items-center justify-center gap-1.5 shadow">
+          📋 Copy Scramble Card
+        </button>
+        <button onclick="window.print()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold py-2.5 px-4 rounded-lg text-sm transition flex items-center gap-1.5 shadow-sm">
+          🖨️ Print Scorecard Sheet
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Monetization / Golf Equipment Affiliate -->
+    <div class="monetization-slot mb-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-left">
+          <span class="font-bold text-slate-900">Tournament Scramble Essentials:</span>
+          <p class="text-xs text-slate-600">Golf laser rangefinders with slope compensation, bulk personalized tournament balls, and magnetic cigar holders.</p>
+        </div>
+        <a href="https://www.amazon.com/s?k=golf+rangefinder+slope&tag=sportscalc-20" target="_blank" rel="noopener noreferrer nofollow" class="whitespace-nowrap bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-4 rounded-md transition shadow">
+          View Top Golf Rangefinders →
+        </a>
+      </div>
+    </div>
+
+    <!-- SEO & Educational Rules Guide -->
+    <section class="space-y-6 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 text-sm">
+      <h2 class="text-2xl font-bold text-slate-900">How Golf Scramble Handicaps Are Calculated (WHS Rules)</h2>
+      <p class="text-slate-600 leading-relaxed">
+        Because a scramble allows all players to play from the best shot, a simple mathematical average gives an unfair advantage to teams with low-handicap players. Under the USGA and World Handicap System (WHS Rule 6), tournament committees use a weighted percentage allowance applied to individual <strong>Course Handicaps</strong> rather than raw Handicap Indexes.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">Step 1: Calculate Course Handicap</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <code>Course Handicap = Index × (Slope / 113) + (Rating - Par)</code><br>
+            This normalizes each player's ability for the difficulty of the specific tees being played.
+          </p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">Step 2: Rank & Apply Allowances</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Players are ranked from lowest Course Handicap to highest. Weighted percentages are multiplied and summed, then rounded to the nearest whole integer.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="text-lg font-bold text-slate-900">Official USGA Scramble Allowance Percentages</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border border-slate-200 rounded-lg">
+          <thead class="bg-slate-100 text-slate-700 uppercase font-bold">
+            <tr>
+              <th class="p-2.5 border-b">Format</th>
+              <th class="p-2.5 border-b">Allowance Percentages</th>
+              <th class="p-2.5 border-b">Rationale</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-2.5 font-bold">4-Player Scramble</td>
+              <td class="p-2.5">25% Lowest / 20% 2nd / 15% 3rd / 10% Highest</td>
+              <td class="p-2.5 text-slate-500">Heavily rewards consistent play while balancing high handicapper contributions.</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-bold">3-Player Scramble</td>
+              <td class="p-2.5">30% Lowest / 20% Middle / 10% Highest</td>
+              <td class="p-2.5 text-slate-500">Standard 3-person team weighting.</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-bold">2-Player Scramble</td>
+              <td class="p-2.5">35% Lower / 15% Higher</td>
+              <td class="p-2.5 text-slate-500">The most popular 2-man allowance in member-guest tournaments.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+      <p class="font-semibold text-slate-300">SportsCalc Hub — Dedicated Sports Calculators & Sideline Tools</p>
+      <p>Conforms to USGA and R&A World Handicap System guidelines. Not officially affiliated with USGA.</p>
+    </div>
+  </footer>
+
+  <!-- Calculator Logic -->
+  <script src="../js/common.js"></script>
+  <script>
+    const formatSelect = document.getElementById('scrambleFormat');
+    const slopeInput = document.getElementById('slopeRating');
+    const ratingInput = document.getElementById('courseRating');
+    const parInput = document.getElementById('coursePar');
+    const playersContainer = document.getElementById('playersContainer');
+    const roundedOutput = document.getElementById('roundedHandicap');
+    const unroundedOutput = document.getElementById('unroundedHandicap');
+    const breakdownTbody = document.getElementById('breakdownTbody');
+    const copyGolfBtn = document.getElementById('copyGolfBtn');
+
+    // Default player values
+    const playerValues = [4.2, 10.5, 16.8, 24.0];
+
+    const allowances = {
+      '4-man': [0.25, 0.20, 0.15, 0.10],
+      '3-man': [0.30, 0.20, 0.10],
+      '2-man': [0.35, 0.15]
+    };
+
+    function renderPlayerInputs() {
+      const format = formatSelect.value;
+      const count = allowances[format].length;
+      playersContainer.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const val = playerValues[i] !== undefined ? playerValues[i] : (8 + i * 5);
+        const col = document.createElement('div');
+        col.innerHTML = `
+          <label class="block text-xs font-bold text-slate-700 mb-1">Player ${i + 1} Index</label>
+          <input type="number" step="0.1" value="${val}" data-index="${i}" class="player-idx-input w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        `;
+        playersContainer.appendChild(col);
+      }
+
+      document.querySelectorAll('.player-idx-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          playerValues[parseInt(e.target.dataset.index, 10)] = parseFloat(e.target.value) || 0;
+          calculateScrambleHandicap();
+        });
+      });
+
+      calculateScrambleHandicap();
+    }
+
+    function calculateScrambleHandicap() {
+      const format = formatSelect.value;
+      const pctList = allowances[format];
+      const slope = parseFloat(slopeInput.value) || 113;
+      const rating = parseFloat(ratingInput.value) || 72.0;
+      const par = parseFloat(parInput.value) || 72;
+
+      // Calculate each player's Course Handicap
+      const players = [];
+      const count = pctList.length;
+      for (let i = 0; i < count; i++) {
+        const index = playerValues[i] !== undefined ? playerValues[i] : 10;
+        // WHS Formula: Index * (Slope / 113) + (Rating - Par)
+        const courseHcp = index * (slope / 113) + (rating - par);
+        players.push({
+          playerNumber: i + 1,
+          index: index,
+          courseHcp: courseHcp
+        });
+      }
+
+      // Sort by Course Handicap lowest to highest
+      players.sort((a, b) => a.courseHcp - b.courseHcp);
+
+      let totalTeamStrokes = 0;
+      breakdownTbody.innerHTML = '';
+
+      players.forEach((p, idx) => {
+        const pct = pctList[idx];
+        const contributed = p.courseHcp * pct;
+        totalTeamStrokes += contributed;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="py-1.5 font-bold">#${idx + 1} (Player ${p.playerNumber})</td>
+          <td class="py-1.5">${p.index.toFixed(1)}</td>
+          <td class="py-1.5 font-semibold text-slate-900">${p.courseHcp.toFixed(1)}</td>
+          <td class="py-1.5">${Math.round(pct * 100)}%</td>
+          <td class="py-1.5 text-right font-bold text-emerald-800">${contributed.toFixed(2)}</td>
+        `;
+        breakdownTbody.appendChild(row);
+      });
+
+      unroundedOutput.textContent = totalTeamStrokes.toFixed(2);
+      roundedOutput.textContent = Math.round(totalTeamStrokes);
+    }
+
+    formatSelect.addEventListener('change', renderPlayerInputs);
+    [slopeInput, ratingInput, parInput].forEach(el => el.addEventListener('input', calculateScrambleHandicap));
+
+    copyGolfBtn.addEventListener('click', () => {
+      const summary = `⛳ Golf Scramble Handicap Card:\nFormat: ${formatSelect.value}\nSlope: ${slopeInput.value} | Rating: ${ratingInput.value} | Par: ${parInput.value}\nTeam Playing Handicap: ${roundedOutput.textContent} strokes (Exact: ${unroundedOutput.textContent})\nCalculated via SportsCalc Hub`;
+      copyCalculationSummary(summary, copyGolfBtn);
+    });
+
+    // Initial render
+    renderPlayerInputs();
+  </script>
+</body>
+</html>

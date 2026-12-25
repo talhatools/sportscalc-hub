@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand Time to FAT Calculator & Track Distance Converter | NFHS Rule 3-9</title>
+  <meta name="description" content="Free Hand Time to FAT (Fully Automatic Timing) Calculator. Official NFHS Rule 3-9 conversion (+0.24s / +0.14s) and 1600m to 1 Mile track equivalent converter.">
+  <meta name="keywords" content="hand time to fat calculator, hand time conversion calculator, track time converter, 1600 to mile conversion calculator, fat conversion calculator, nfhs track time conversion">
+  <link rel="canonical" href="https://sportscalchub.com/track-fat-calculator/">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Track & Field Hand Time to FAT & Distance Converter">
+  <meta property="og:description" content="Convert stopwatch hand times to official FAT marks using NFHS Rule 3-9.">
+  <meta property="og:type" content="website">
+
+  <!-- Tailwind CSS CDN & Custom CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Hand Time to FAT Track Calculator",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "All",
+        "description": "Calculates official NFHS converted Fully Automatic Timing (FAT) equivalents from stopwatch hand times.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you convert a hand time to FAT in track and field?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under NFHS Rule 3-9, always round the hand time up to the next highest tenth of a second (e.g., 11.21 becomes 11.3). Then add +0.24 seconds for events under 300 meters, or +0.14 seconds for events from 300 to 800 meters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you convert 1600m to a 1 Mile time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A standard 1 Mile race is 1609.34 meters (9.34 meters longer than 1600m). A widely accepted conversion is multiplying the 1600m time by 1.0058 or adding approximately 1.5 to 1.8 seconds depending on the athlete's pace."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2 text-xl font-black tracking-tight text-white hover:text-purple-400 transition">
+        <span class="text-purple-400 text-2xl">🏃</span> SportsCalc<span class="text-purple-400">Hub</span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm font-medium">
+        <a href="../index.html" class="text-slate-300 hover:text-white transition">All Tools</a>
+        <a href="../pitch-count-calculator/" class="text-slate-300 hover:text-white transition hidden sm:inline">Pitch Count</a>
+        <a href="../scramble-handicap-calculator/" class="text-slate-300 hover:text-white transition hidden sm:inline">Golf Scramble</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-4xl mx-auto px-4 py-8 w-full">
+    
+    <!-- Title / Breadcrumb -->
+    <div class="mb-6">
+      <span class="badge-tag badge-track mb-2">Track & Field Utility</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Hand Time to FAT & Distance Converter
+      </h1>
+      <p class="text-slate-600 mt-2 text-base sm:text-lg">
+        Convert stopwatch hand times to official Fully Automatic Timing (FAT) marks under NFHS Rule 3-9, and translate between 1600m, 1500m, 3200m, and full Mile equivalents.
+      </p>
+    </div>
+
+    <!-- The Calculator Card -->
+    <div class="calc-card p-6 sm:p-8 bg-white mb-8">
+      
+      <!-- Tab Navigation -->
+      <div class="flex border-b border-slate-200 mb-6">
+        <button id="tabFatBtn" class="pb-3 px-4 font-bold text-sm border-b-2 border-purple-600 text-purple-700 transition">
+          ⏱️ Hand Time to FAT (NFHS)
+        </button>
+        <button id="tabDistBtn" class="pb-3 px-4 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+          🔄 1600m ↔ Mile Distance Converter
+        </button>
+      </div>
+
+      <!-- Mode 1: Hand Time to FAT Container -->
+      <div id="fatSection" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Controls Column -->
+          <div class="space-y-4">
+            <div>
+              <label for="trackEvent" class="block text-sm font-bold text-slate-700 mb-1">Race Distance / Event</label>
+              <select id="trackEvent" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                <option value="sprint" selected>Sprints & Hurdles (&lt; 300m): 100m, 200m, 110mH (+0.24s)</option>
+                <option value="middle">Long Sprints / Mid-Dist (300m–800m): 400m, 800m, 300mH (+0.14s)</option>
+                <option value="distance">Distance (&gt; 800m): 1600m, 3200m, 5000m (+0.00s)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="handTimeInput" class="block text-sm font-bold text-slate-700 mb-1">
+                Raw Stopwatch Hand Time (Seconds)
+              </label>
+              <div class="flex items-center gap-2">
+                <input type="number" step="0.01" id="handTimeInput" value="11.21" min="6.0" max="1800.0" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-lg font-black text-slate-900 focus:ring-2 focus:ring-purple-500 focus:outline-none">
+              </div>
+              <span class="text-xs text-slate-500 mt-1 block">e.g., 10.82 for 100m or 52.41 for 400m</span>
+            </div>
+
+            <div class="p-3 bg-purple-50 rounded-lg border border-purple-100 text-xs text-purple-900 leading-relaxed">
+              <strong>NFHS Rule 3-9-4:</strong> "Times recorded by hand must first be rounded up to the next highest tenth of a second before the conversion factor is added."
+            </div>
+          </div>
+
+          <!-- Output Column -->
+          <div class="flex flex-col justify-between">
+            <div class="output-highlight p-6 rounded-xl space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-900">Converted Official FAT Mark</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="fatOutput" class="text-5xl font-black text-purple-950">11.54</span>
+                  <span class="text-lg font-bold text-purple-800">seconds</span>
+                </div>
+              </div>
+
+              <!-- Step-by-Step Breakdown -->
+              <div class="pt-3 border-t border-purple-200 text-xs space-y-1.5 text-slate-700">
+                <span class="font-bold text-slate-900 block mb-1">Step-by-Step Mathematical Proof:</span>
+                <div class="flex justify-between">
+                  <span>1. Raw Hand Time:</span>
+                  <span id="proofRaw" class="font-bold">11.21s</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>2. Round Up to Next Tenth:</span>
+                  <span id="proofRounded" class="font-bold text-purple-700">11.30s</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>3. Applied Conversion Factor:</span>
+                  <span id="proofFactor" class="font-bold text-purple-700">+0.24s</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="copyFatBtn" class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition flex items-center justify-center gap-1.5 shadow no-print">
+              📋 Copy Official Converted Mark
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mode 2: Distance Converter Container (Hidden by default) -->
+      <div id="distSection" class="space-y-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label for="distConversionType" class="block text-sm font-bold text-slate-700 mb-1">Distance Conversion Pair</label>
+              <select id="distConversionType" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                <option value="1600-to-mile" selected>1600m to 1 Full Mile (1609.34m)</option>
+                <option value="mile-to-1600">1 Full Mile to 1600m</option>
+                <option value="1500-to-1600">1500m to 1600m</option>
+                <option value="3200-to-2mile">3200m to 2 Full Miles</option>
+              </select>
+            </div>
+
+            <!-- Time Input (Minutes & Seconds) -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1">Input Time</label>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Minutes:</span>
+                  <input type="number" id="distMinInput" value="4" min="0" max="60" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-center text-lg font-black text-slate-900 focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                </div>
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Seconds:</span>
+                  <input type="number" step="0.01" id="distSecInput" value="18.50" min="0" max="59.99" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-center text-lg font-black text-slate-900 focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distance Result Output -->
+          <div class="flex flex-col justify-between">
+            <div class="output-highlight p-6 rounded-xl space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-900" id="distOutputLabel">Equivalent 1 Full Mile Time</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="distOutputTime" class="text-4xl sm:text-5xl font-black text-purple-950">4:20.15</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 border-t border-purple-200 pt-3">
+                Calculated using official MileSplit / Purdy multiplier (1.0058x). Accounts for the additional 9.34 meters of the full mile distance.
+              </p>
+            </div>
+
+            <button id="copyDistBtn" class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition flex items-center justify-center gap-1.5 shadow no-print">
+              📋 Copy Distance Conversion
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Monetization / Running Shoes Affiliate -->
+    <div class="monetization-slot mb-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-left">
+          <span class="font-bold text-slate-900">Track & Field Competition Gear:</span>
+          <p class="text-xs text-slate-600">Sprint spikes (Nike Maxfly, Puma evoSPEED), distance super shoes, and certified 100-lap stopwatches.</p>
+        </div>
+        <a href="https://www.amazon.com/s?k=track+and+field+sprint+spikes+nike&tag=sportscalc-20" target="_blank" rel="noopener noreferrer nofollow" class="whitespace-nowrap bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-4 rounded-md transition shadow">
+          View Track Spikes & Watches →
+        </a>
+      </div>
+    </div>
+
+    <!-- SEO & Educational Guide -->
+    <section class="space-y-6 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 text-sm">
+      <h2 class="text-2xl font-bold text-slate-900">Official NFHS Rule 3-9: Hand Timing to FAT Conversions</h2>
+      <p class="text-slate-600 leading-relaxed">
+        Because human timers must visually react to the starter's gun and physically click a stopwatch, hand times are consistently 0.20 to 0.25 seconds faster than electronic timing systems. For state meet seeding and qualification, the National Federation of State High School Associations (NFHS) enforces strict conversion rules.
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border border-slate-200 rounded-lg">
+          <thead class="bg-slate-100 text-slate-700 uppercase font-bold">
+            <tr>
+              <th class="p-2.5 border-b">Event Distance</th>
+              <th class="p-2.5 border-b">Rounding Rule</th>
+              <th class="p-2.5 border-b">Conversion Factor</th>
+              <th class="p-2.5 border-b">Example Calculation</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-2.5 font-bold">Races under 300m</td>
+              <td class="p-2.5">Round up to next tenth</td>
+              <td class="p-2.5 font-bold text-purple-700">+0.24 seconds</td>
+              <td class="p-2.5 text-slate-500">10.71s → 10.8s + 0.24 = <strong>11.04s FAT</strong></td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-bold">Races 300m to 800m</td>
+              <td class="p-2.5">Round up to next tenth</td>
+              <td class="p-2.5 font-bold text-purple-700">+0.14 seconds</td>
+              <td class="p-2.5 text-slate-500">51.13s → 51.2s + 0.14 = <strong>51.34s FAT</strong></td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-bold">Races over 800m</td>
+              <td class="p-2.5">Round up to next tenth</td>
+              <td class="p-2.5 font-bold text-purple-700">+0.00 seconds</td>
+              <td class="p-2.5 text-slate-500">4:21.41 → <strong>4:21.50 FAT</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+      <p class="font-semibold text-slate-300">SportsCalc Hub — Dedicated Sports Calculators & Sideline Tools</p>
+      <p>Compliant with NFHS Rule 3-9 standards. Not officially affiliated with NFHS or USATF.</p>
+    </div>
+  </footer>
+
+  <!-- Calculator Script -->
+  <script src="../js/common.js"></script>
+  <script>
+    const tabFatBtn = document.getElementById('tabFatBtn');
+    const tabDistBtn = document.getElementById('tabDistBtn');
+    const fatSection = document.getElementById('fatSection');
+    const distSection = document.getElementById('distSection');
+
+    // FAT Elements
+    const trackEventSelect = document.getElementById('trackEvent');
+    const handTimeInput = document.getElementById('handTimeInput');
+    const fatOutput = document.getElementById('fatOutput');
+    const proofRaw = document.getElementById('proofRaw');
+    const proofRounded = document.getElementById('proofRounded');
+    const proofFactor = document.getElementById('proofFactor');
+    const copyFatBtn = document.getElementById('copyFatBtn');
+
+    // Distance Elements
+    const distConversionType = document.getElementById('distConversionType');
+    const distMinInput = document.getElementById('distMinInput');
+    const distSecInput = document.getElementById('distSecInput');
+    const distOutputLabel = document.getElementById('distOutputLabel');
+    const distOutputTime = document.getElementById('distOutputTime');
+    const copyDistBtn = document.getElementById('copyDistBtn');
+
+    // Tab Toggling
+    tabFatBtn.addEventListener('click', () => {
+      fatSection.classList.remove('hidden');
+      distSection.classList.add('hidden');
+      tabFatBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-purple-600 text-purple-700 transition';
+      tabDistBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+    });
+
+    tabDistBtn.addEventListener('click', () => {
+      distSection.classList.remove('hidden');
+      fatSection.classList.add('hidden');
+      tabDistBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-purple-600 text-purple-700 transition';
+      tabFatBtn.className = 'pb-3 px-4 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+    });
+
+    // FAT Calculation
+    function calculateFAT() {
+      const raw = parseFloat(handTimeInput.value) || 0;
+      const eventType = trackEventSelect.value;
+
+      // NFHS Rule 3-9: Round up to the next tenth
+      // e.g. 11.21 -> 11.30. If exactly 11.20 -> 11.20
+      const roundedToTenth = Math.ceil((raw - 0.00001) * 10) / 10;
+
+      let factor = 0.24;
+      if (eventType === 'middle') factor = 0.14;
+      else if (eventType === 'distance') factor = 0.00;
+
+      const finalFat = roundedToTenth + factor;
+
+      fatOutput.textContent = finalFat.toFixed(2);
+      proofRaw.textContent = `${raw.toFixed(2)}s`;
+      proofRounded.textContent = `${roundedToTenth.toFixed(2)}s`;
+      proofFactor.textContent = `+${factor.toFixed(2)}s`;
+    }
+
+    // Distance Calculation
+    function calculateDistanceEquivalent() {
+      const mins = parseInt(distMinInput.value, 10) || 0;
+      const secs = parseFloat(distSecInput.value) || 0;
+      const totalSeconds = (mins * 60) + secs;
+      const type = distConversionType.value;
+
+      let convertedSeconds = totalSeconds;
+
+      if (type === '1600-to-mile') {
+        distOutputLabel.textContent = 'Equivalent 1 Full Mile Time (1609.34m)';
+        convertedSeconds = totalSeconds * 1.0058; // Standard MileSplit factor
+      } else if (type === 'mile-to-1600') {
+        distOutputLabel.textContent = 'Equivalent 1600m Time';
+        convertedSeconds = totalSeconds / 1.0058;
+      } else if (type === '1500-to-1600') {
+        distOutputLabel.textContent = 'Equivalent 1600m Time';
+        convertedSeconds = totalSeconds * 1.0667;
+      } else if (type === '3200-to-2mile') {
+        distOutputLabel.textContent = 'Equivalent 2 Full Miles Time';
+        convertedSeconds = totalSeconds * 1.0058;
+      }
+
+      const outMin = Math.floor(convertedSeconds / 60);
+      const outSec = (convertedSeconds % 60).toFixed(2);
+      const padSec = outSec < 10 ? `0${outSec}` : outSec;
+      distOutputTime.textContent = `${outMin}:${padSec}`;
+    }
+
+    [trackEventSelect, handTimeInput].forEach(el => el.addEventListener('input', calculateFAT));
+    [distConversionType, distMinInput, distSecInput].forEach(el => el.addEventListener('input', calculateDistanceEquivalent));
+
+    copyFatBtn.addEventListener('click', () => {
+      const summary = `⏱️ Track Hand-Time to FAT Conversion:\nRaw Hand Time: ${proofRaw.textContent}\nNFHS Rounded: ${proofRounded.textContent}\nConversion Factor: ${proofFactor.textContent}\nOfficial Converted FAT: ${fatOutput.textContent}s\nVerified via SportsCalc Hub`;
+      copyCalculationSummary(summary, copyFatBtn);
+    });
+
+    copyDistBtn.addEventListener('click', () => {
+      const summary = `🔄 Track Distance Equivalent:\nInput: ${distMinInput.value}:${distSecInput.value}\n${distOutputLabel.textContent}: ${distOutputTime.textContent}\nConverted via SportsCalc Hub`;
+      copyCalculationSummary(summary, copyDistBtn);
+    });
+
+    // Run initial calculations
+    calculateFAT();
+    calculateDistanceEquivalent();
+  </script>
+</body>
+</html>

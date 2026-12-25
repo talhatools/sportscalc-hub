@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportsCalc Hub | Free Sports Calculators, Converters & Sideline Tools</title>
+  <meta name="description" content="Free, fast, mobile-friendly sports calculators and utility tools for coaches, parents, athletes, and tournament directors. Little League, Golf, Wrestling, Tennis, Track, Baseball, Betting.">
+  <meta name="keywords" content="sports calculators, pitch count calculator, golf scramble handicap calculator, wrestling weight descent calculator, tennis rating converter, track fat calculator, bat size calculator, no vig calculator">
+  <link rel="canonical" href="https://sportscalchub.com/">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0284c7">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="SportsCalc Hub — High-Intent Sports Calculators & Utilities">
+  <meta property="og:description" content="Fast, rule-compliant tools for youth sports coaches, athletes, and parents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sportscalchub.com/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SportsCalc Hub — Free Sports Calculators & Sideline Tools">
+  <meta name="twitter:description" content="Fast, rule-compliant tools for youth sports coaches, athletes, and parents.">
+
+  <!-- Tailwind CSS CDN & Custom CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Schema.org WebSite JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SportsCalc Hub",
+    "url": "https://sportscalchub.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://sportscalchub.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-black tracking-tight text-white hover:text-sky-400 transition">
+        <span class="text-sky-500 text-2xl">⚡</span> SportsCalc<span class="text-sky-400">Hub</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-bold text-slate-400 bg-slate-800 px-3 py-1 rounded-full border border-slate-700 hidden sm:inline">
+          US National Rule Standards
+        </span>
+        <a href="sitemap.xml" class="text-xs text-slate-400 hover:text-white transition">Sitemap</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-slate-900 text-white py-12 px-4 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <span class="inline-block py-1 px-3 rounded-full bg-sky-500/10 text-sky-400 text-xs font-extrabold uppercase tracking-widest border border-sky-500/20">
+        Free Sideline & Tournament Utilities
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white">
+        Precision Sports Calculators for Real Problems
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+        No accounts. No paywalls. Built for coaches, parents, and athletes who need exact rules-compliant answers in 5 seconds on the field.
+      </p>
+
+      <!-- Instant Tool Filter Search -->
+      <div class="max-w-xl mx-auto pt-4">
+        <div class="relative">
+          <input type="text" id="toolSearchInput" placeholder="Search by sport, rule, or problem (e.g. 'pitch count', 'scramble', 'bat size', 'devig')..." class="w-full bg-slate-800/90 text-white placeholder-slate-400 border border-slate-700 rounded-xl py-3.5 pl-11 pr-4 text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none shadow-lg">
+          <span class="absolute left-4 top-3.5 text-slate-400 text-lg">🔍</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Tools Grid -->
+  <main class="flex-grow max-w-6xl mx-auto px-4 py-10 w-full">
+    
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-slate-900 tracking-tight">Active Live Tools</h2>
+      <span class="text-xs font-bold text-sky-700 bg-sky-100 px-3 py-1 rounded-full border border-sky-200" id="toolCountLabel">7 Production Calculators</span>
+    </div>
+
+    <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      
+      <!-- Tool #1: Pitch Count -->
+      <div class="calc-card p-6 flex flex-col justify-between tool-item" data-keywords="baseball softball pitch count little league rest days usssa arm safety catcher bullpen">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge-tag badge-baseball">Youth Baseball</span>
+            <span class="text-xs font-bold text-slate-400">Little League / USSSA</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 hover:text-sky-600 transition">
+            <a href="pitch-count-calculator/index.html">Pitch Count & Rest Days Calculator</a>
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Calculate mandatory calendar rest days, next eligible pitching date, daily pitch count limits by league age, and catcher eligibility thresholds.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-emerald-600">✓ Reg VI Mandatory Rest</span>
+          <a href="pitch-count-calculator/index.html" class="inline-flex items-center text-xs font-bold text-sky-600 hover:text-sky-700">
+            Launch Tool →
+          </a>
+        </div>
+      </div>
+
+      <!-- Tool #2: Golf Scramble -->
+      <div class="calc-card p-6 flex flex-col justify-between tool-item" data-keywords="golf scramble handicap 2 man 4 man usga whs slope rating team playing strokes">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge-tag badge-golf">Golf Utility</span>
+            <span class="text-xs font-bold text-slate-400">USGA / WHS Rule 6</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 hover:text-emerald-600 transition">
+            <a href="scramble-handicap-calculator/index.html">Golf Scramble Handicap Calculator</a>
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Calculate weighted team playing handicaps for 2-man, 3-man, and 4-man scrambles using official World Handicap System allowance percentages.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-emerald-600">✓ 25/20/15/10% Weighted</span>
+          <a href="scramble-handicap-calculator/index.html" class="inline-flex items-center text-xs font-bold text-emerald-600 hover:text-emerald-700">
+            Launch Tool →
+          </a>
+        </div>
+      </div>
+
+      <!-- Tool #3: Wrestling Descent -->
+      <div class="calc-card p-6 flex flex-col justify-between tool-item" data-keywords="wrestling weight descent minimum weight alpha test skinfold body fat nfhs 1.5 rule">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge-tag badge-wrestling">High School Wrestling</span>
+            <span class="text-xs font-bold text-slate-400">NFHS Certified</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 hover:text-amber-600 transition">
+            <a href="wrestling-descent-calculator/index.html">Wrestling Weight Descent Calculator</a>
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Calculate certified Minimum Wrestling Weight (MWW), lowest legal class, and generate an official week-by-week 1.5% maximum descent trajectory.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-emerald-600">✓ 7% / 12% Body Fat Rules</span>
+          <a href="wrestling-descent-calculator/index.html" class="inline-flex items-center text-xs font-bold text-amber-600 hover:text-amber-700">
+            Launch Tool →
+          </a>
+        </div>
+      </div>
+
+      <!-- Tool #4: Tennis Rating -->
+      <div class="calc-card p-6 flex flex-col justify-between tool-item" data-keywords="tennis rating utr ntrp wtn converter universal tennis rating usta world tennis number">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge-tag badge-tennis">Tennis Utility</span>
+            <span class="text-xs font-bold text-slate-400">UTR ↔ NTRP ↔ WTN</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 hover:text-indigo-600 transition">
+            <a href="tennis-rating-converter/index.html">Tennis Rating Converter</a>
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Translate your tennis level across Universal Tennis Rating (UTR), USTA NTRP, and the new ITF World Tennis Number with division benchmarks.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-emerald-600">✓ Synchronized Multi-Scale</span>
+          <a href="tennis-rating-converter/index.html" class="inline-flex items-center text-xs font-bold text-indigo-600 hover:text-indigo-700">
+            Launch Tool →
+          </a>
+        </div>
+      </div>
+
+      <!-- Tool #5: Track FAT -->
+      <div class="calc-card p-6 flex flex-col justify-between tool-item" data-keywords="track and field hand time fat fully automatic timing nfhs rule 3-9 1600 mile converter">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge-tag badge-track">Track & Field</span>
+            <span class="text-xs font-bold text-slate-400">NFHS Rule 3-9</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 hover:text-purple-600 transition">
+            <a href="track-fat-calculator/index.html">Hand Time to FAT & Distance Converter</a>
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Convert handheld stopwatch times to official Fully Automatic Timing (FAT) marks, and translate between 1600m and 1 Mile equivalents.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-emerald-600">✓ +0.24s / +0.14s NFHS Proof</span>
+          <a href="track-fat-calculator/index.html" class="inline-flex items-center text-xs font-bold text-purple-600 hover:text-purple-700">
+            Launch Tool →
+          </a>
+        </div>
+      </div>
+
+      <!-- Tool #6: Bat Size Calculator -->
+      <div class="calc-card p-6 flex flex-col justify-between tool-item" data-keywords="baseball softball bat size calculator drop weight length chart bbcor usa usssa height weight">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge-tag badge-baseball">Baseball & Softball</span>
+            <span class="text-xs font-bold text-slate-400">USA / USSSA / BBCOR</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 hover:text-sky-600 transition">
+            <a href="bat-size-calculator/index.html">Bat Size & Drop Weight Calculator</a>
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Determine the exact bat length, drop weight (-12 to -3), and legal league certification stamp for height, weight, and age.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-emerald-600">✓ High-Ticket Affiliate Gear</span>
+          <a href="bat-size-calculator/index.html" class="inline-flex items-center text-xs font-bold text-sky-600 hover:text-sky-700">
+            Launch Tool →
+          </a>
+        </div>
+      </div>
+
+      <!-- Tool #7: No-Vig Devigger -->
+      <div class="calc-card p-6 flex flex-col justify-between tool-item" data-keywords="sports betting no vig devigger fair odds positive ev free bet converter hedge juice overround">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge-tag bg-emerald-100 text-emerald-800">Betting Utility</span>
+            <span class="text-xs font-bold text-slate-400">Sharp Models (+EV)</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 hover:text-emerald-600 transition">
+            <a href="no-vig-calculator/index.html">No-Vig Fair Odds & Devigger Utility</a>
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Strip sportsbook margin to reveal true fair probabilities, identify +EV value, and calculate optimal free bet hedge cash conversions.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-emerald-600">✓ Free Bet Hedge Optimizer</span>
+          <a href="no-vig-calculator/index.html" class="inline-flex items-center text-xs font-bold text-emerald-600 hover:text-emerald-700">
+            Launch Tool →
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Phase 2 Roadmap -->
+    <section class="border-t border-slate-200 pt-10">
+      <div class="mb-6">
+        <h2 class="text-xl font-black text-slate-900 tracking-tight">Phase 2 Tools (Next In Queue)</h2>
+        <p class="text-xs text-slate-500">Additional utilities based on high search volume and sideline demand.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
+        <div class="p-4 bg-white rounded-lg border border-slate-200 opacity-80">
+          <span class="font-bold text-slate-900 block mb-1">⏱️ Youth Equal Playing Time Generator</span>
+          <p class="text-slate-500">Generates fair substitution rotation schedules for soccer and basketball parent-coaches.</p>
+        </div>
+        <div class="p-4 bg-white rounded-lg border border-slate-200 opacity-80">
+          <span class="font-bold text-slate-900 block mb-1">🎀 Cheer Routine Deduction Auditor</span>
+          <p class="text-slate-500">Reconstructs net routine scores under Varsity United Scoring System and USASF rubrics.</p>
+        </div>
+        <div class="p-4 bg-white rounded-lg border border-slate-200 opacity-80">
+          <span class="font-bold text-slate-900 block mb-1">🏐 Volleyball 5-1 Overlap Checker</span>
+          <p class="text-slate-500">Interactive rotational fault checker for serve-receive and setter penetration.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+      <p class="font-semibold text-slate-300">SportsCalc Hub — Dedicated Sports Calculators & Sideline Tools</p>
+      <p>Clean, zero-tracker sports utility tools. All calculations conform to US national governing body standards.</p>
+    </div>
+  </footer>
+
+  <!-- Search Filter Script -->
+  <script>
+    const searchInput = document.getElementById('toolSearchInput');
+    const toolItems = document.querySelectorAll('.tool-item');
+    const toolCountLabel = document.getElementById('toolCountLabel');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      toolItems.forEach(item => {
+        const keywords = item.dataset.keywords || '';
+        const text = item.textContent.toLowerCase();
+        if (!query || keywords.includes(query) || text.includes(query)) {
+          item.style.display = 'flex';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      toolCountLabel.textContent = `${visibleCount} Calculators Found`;
+    });
+  </script>
+</body>
+</html>
